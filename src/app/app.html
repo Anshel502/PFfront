@@ -1,0 +1,33 @@
+<header class="navbar">
+  <div class="nav-inner">
+    <a routerLink="/" class="brand">
+      <span class="vinyl-icon"></span>
+      <span class="brand-title">THEBESTROCK</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Catálogo
+      </a>
+      <a routerLink="/cart" routerLinkActive="active">
+        Carrito <span class="cart-pill">{{ cart.totalItems() }}</span>
+      </a>
+      <a routerLink="/orders" routerLinkActive="active">Mis Órdenes</a>
+
+      @if (auth.currentUser()) {
+        <span class="user-chip">{{ auth.currentUser()?.name }}</span>
+        <button class="btn btn-danger" (click)="auth.logout()">Salir</button>
+      } @else {
+        <a routerLink="/login" class="btn btn-primary">Iniciar sesión</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  THEBESTROCK &copy; 2026 &mdash; Vinilos, ediciones de colección y clásicos del rock
+</footer>

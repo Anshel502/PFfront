@@ -1,0 +1,192 @@
+:root {
+  --bg-void: #080410;
+  --bg-deep: #110824;
+  --bg-surface: #1a0d36;
+  --bg-surface-elevated: #24124a;
+  --purple-dark: #3b1877;
+  --purple-main: #7c3aed;
+  --purple-bright: #9333ea;
+  --purple-neon: #c084fc;
+  --magenta-accent: #e879f9;
+  --text-primary: #f5f0ff;
+  --text-secondary: #c4b5fd;
+  --text-muted: #8b7ab8;
+  --border-subtle: rgba(168, 85, 247, 0.25);
+  --border-glow: rgba(216, 180, 254, 0.5);
+  --shadow-purple: 0 14px 36px rgba(10, 3, 24, 0.8);
+  --shadow-glow: 0 0 28px rgba(147, 51, 234, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 20px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.24), transparent 38%),
+    radial-gradient(circle at 85% 25%, rgba(192, 38, 211, 0.18), transparent 42%),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 50%, #0a0516 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.55;
+}
+
+h1, h2, h3, .rock-font {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 2.25rem 3rem 4rem;
+  flex: 1;
+}
+
+/* Tarjetas */
+.card {
+  background: linear-gradient(145deg, rgba(36, 18, 74, 0.88), rgba(20, 10, 44, 0.96));
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-purple);
+  backdrop-filter: blur(10px);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  border-color: var(--border-glow);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: 12px;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple-main), var(--purple-bright), #a21caf);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(147, 51, 234, 0.45);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 26px rgba(192, 132, 252, 0.6);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: rgba(124, 58, 237, 0.16);
+  color: var(--purple-neon);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-outline:hover {
+  background: rgba(124, 58, 237, 0.3);
+  border-color: var(--purple-neon);
+}
+
+.btn-danger {
+  background: rgba(225, 29, 72, 0.18);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.38);
+}
+
+.btn-danger:hover {
+  background: rgba(225, 29, 72, 0.32);
+}
+
+/* Inputs */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 4, 24, 0.88);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--purple-neon);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.24);
+}
+
+.error-banner {
+  background: rgba(225, 29, 72, 0.2);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  color: #fecdd3;
+  padding: 0.9rem 1.15rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Badges de estado */
+.badge {
+  display: inline-block;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.badge-paid {
+  background: rgba(168, 85, 247, 0.28);
+  color: #f0abfc;
+  border: 1px solid #d946ef;
+  box-shadow: 0 0 12px rgba(217, 70, 239, 0.35);
+}
+
+.badge-cancelled {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+}
